@@ -330,7 +330,10 @@ CONTENT_SECURITY_POLICY_GENERAL = {{ gitea_security_content_security_policy_gene
 {% if gitea_security_allowed_host_list_effective is not none %}
 ALLOWED_HOST_LIST = {{ gitea_security_allowed_host_list_effective|join(',') }}
 {% endif %}
-{% if gitea_security_x_content_type_options is not none or gitea_security_content_security_policy_general is not none or gitea_security_allowed_host_list_effective is not none %}
+{% if gitea_security_egress_mode is not none %}
+EGRESS_MODE = {{ gitea_security_egress_mode }}
+{% endif %}
+{% if gitea_security_x_content_type_options is not none or gitea_security_content_security_policy_general is not none or gitea_security_allowed_host_list_effective is not none or gitea_security_egress_mode is not none %}
 
 {% endif %}
 [database]
